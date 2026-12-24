@@ -11,12 +11,12 @@ func TestBuildValuesYAMLKeepsEveryOverride(t *testing.T) {
 		DefaultResourceAllocations: map[string]map[string]string{
 			"nodeAgent": {"cpuReq": "100m", "cpuLim": "500m", "memReq": "180Mi", "memLim": "1400Mi"},
 			"storage":   {"memReq": "400Mi", "memLim": "1500Mi"},
-			"kubevuln":  {"memReq": "1000Mi", "memLim": "5120Mi"},
+			"kubevuln":  {"memReq": "1000Mi", "memLim": "5000Mi"},
 		},
 		FinalResourceAllocations: map[string]map[string]string{
 			"nodeAgent": {"cpuReq": "400m", "cpuLim": "1600m", "memReq": "1638Mi", "memLim": "6554Mi"},
 			"storage":   {"memReq": "2000Mi", "memLim": "8000Mi"},
-			"kubevuln":  {"memReq": "1000Mi", "memLim": "5120Mi"},
+			"kubevuln":  {"memReq": "1000Mi", "memLim": "5000Mi"},
 		},
 		PVProvisioningMessage: "Failed",
 	}
