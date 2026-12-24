@@ -22,7 +22,7 @@ var defaultResourceAllocations = map[string]map[string]string{
 	},
 	"kubevuln": {
 		"memReq": "1000Mi",
-		"memLim": "5120Mi",
+		"memLim": "5000Mi",
 	},
 }
 

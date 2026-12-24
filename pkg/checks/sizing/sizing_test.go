@@ -9,7 +9,7 @@ import (
 	"github.com/kubescape/sizing-checker/pkg/common"
 )
 
-// The limits are the defaults of the kubescape-operator chart (nodeAgent 1400Mi, kubevuln 5Gi).
+// The limits are the defaults of the kubescape-operator chart (nodeAgent 1400Mi, kubevuln 5000Mi).
 func TestRunSizingCheckerNeverLowersTheChartLimits(t *testing.T) {
 	for _, tt := range []struct {
 		name          string
@@ -18,7 +18,8 @@ func TestRunSizingCheckerNeverLowersTheChartLimits(t *testing.T) {
 		wantNodeAgent string
 		wantKubevuln  string
 	}{
-		{name: "recommendation below the chart default", nodeMemory: "8Gi", imageMB: 4650, wantNodeAgent: "1400Mi", wantKubevuln: "5120Mi"},
+		{name: "recommendation below the chart default", nodeMemory: "8Gi", imageMB: 4000, wantNodeAgent: "1400Mi", wantKubevuln: "5000Mi"},
+		{name: "kubevuln recommendation just above the chart default", nodeMemory: "8Gi", imageMB: 4650, wantNodeAgent: "1400Mi", wantKubevuln: "5050Mi"},
 		{name: "recommendation above the chart default", nodeMemory: "32Gi", imageMB: 6000, wantNodeAgent: "3277Mi", wantKubevuln: "6400Mi"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
